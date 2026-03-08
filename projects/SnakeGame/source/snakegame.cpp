@@ -112,7 +112,7 @@ void SnakeGame::restartGame()
 
 void SnakeGame::spawnSnake()
 {
-    m_snake.release();
+    m_snake.reset();
     m_snake = std::make_unique<Snake>();
 }
 

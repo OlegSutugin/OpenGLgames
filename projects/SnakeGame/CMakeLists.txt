@@ -20,20 +20,6 @@ set(SNAKE_SOURCES
     source/pch.cpp
 )
 
-# Add GLFW library
-add_subdirectory(../../thirdparty/glfw-3.4 "${CMAKE_CURRENT_BINARY_DIR}/glfw_build")
-include_directories(../../thirdparty/glfw-3.4/include)
-set_property(TARGET glfw PROPERTY FOLDER thirdparty/GLFW3)
-set_property(TARGET uninstall PROPERTY FOLDER thirdparty/GLFW3)
-set_property(TARGET update_mappings PROPERTY FOLDER thirdparty/GLFW3)
-
-# Add Glew library
-set(BUILD_UTILS OFF CACHE BOOL "utilities" FORCE)
-add_subdirectory(../../thirdparty/glew/build/cmake "${CMAKE_CURRENT_BINARY_DIR}/glew_build")
-include_directories(../../thirdparty/glew/include)
-set_property(TARGET glew_s PROPERTY FOLDER thirdparty/GLEW)
-set_property(TARGET glew   PROPERTY FOLDER thirdparty/GLEW)
-
 add_library(${PROJECT_NAME}Lib ${SNAKE_SOURCES})
 # Link all thirdparty libraries
 target_link_libraries(${PROJECT_NAME}Lib glfw glew_s)

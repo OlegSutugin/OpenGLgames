@@ -17,15 +17,22 @@ public:
     bool InitWindow(const WindowSettings& windowSettings, const GameSettings& gameSettings);
     GLFWwindow* GetWindow() const;
 
-    void renderAll(const std::vector<Vec2i>* foodPos);
+    void renderAll(const bool& gamestarted, const bool& gameover, const bool& win, const std::vector<Vec2i>* foodPos, const Vec2i& heroPos,
+        const std::vector<Vec2i>& enemyLocations) const;
     void setWalls(const std::vector<Vec2i>& walls);
 
 private:
     GLFWwindow* m_window{nullptr};
 
     GLuint shaderprogramm;
-    GLuint VAO;  // vertex array object -> keeps vertices format settings, tolds GL how to read vbo (f.e. first 3 - pos, second UV,etc.)
-    GLuint VBO;  // vertex buffer object -> keeps normals, positions, UVs, etc. (stored in VRAM)
+    GLuint
+        squareVAO;  // vertex array object -> keeps vertices format settings, tolds GL how to read vbo (f.e. first 3 - pos, second UV,etc.)
+    GLuint squareVBO;  // vertex buffer object -> keeps normals, positions, UVs, etc. (stored in VRAM)
+    GLuint circleVAO;
+    GLuint circleVBO;
+    GLuint ghostVAO;
+    GLuint ghostVBO;
+
     GLuint uOffsetLoc;
     GLuint uScaleLoc;
     GLuint uColorLoc;
@@ -67,12 +74,20 @@ private:
     GameSettings m_gameSettings;
     int m_windowWidth{0};
     int m_windowHeight{0};
-
+    std::vector<Vec3> m_enemyColors{};
 
     /*rendering*/
-    void drawLevel();
-    void drawFood(const std::vector<Vec2i>* foodPos);
-    void drawCellSquare(const Vec2i& position, const Vec3& color);
-    void drawCellCircle(const Vec2i& position, const Vec3& color, const float& rad);
+    void drawLevel() const;
+    void drawFood(const std::vector<Vec2i>* foodPos) const;
+    void drawCellSquare(const Vec2i& position, const Vec3& color) const;
+    void drawCellCircle(const Vec2i& position, const Vec3& color, const float& rad) const;
+    void drawCellGhost(const Vec2i& position, const Vec3& color) const;
+    void drawPacman(const Vec2i& heroPos) const;
+    void drawEnemies(const std::vector<Vec2i>& enemyLocations) const;
+    void drawStartText() const;
+    void drawGameOverText(const bool& win) const;
+    void drawGameText(const int& foodleft) const;
+    void drawText(const std::string& text, float x, float y, float scale, const Vec3& color) const;
+    void drawChar(char c, float x, float y, float scale, const Vec3& color) const;
 };
 }  // namespace DustPacman

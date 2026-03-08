@@ -8,17 +8,17 @@ namespace DustPacman
 class Hero final
 {
 public:
-    Hero();
+    Hero(const Vec2i& pos);
     ~Hero();
 
-    void ChangeDirection(EDirection dir);
-    void snakeGrow();
-    std::vector<Vec2i> getSnakepositions() const;
+    void changePosition(EDirection dir);
+    Vec2i getHeroPosition() const;
+    EDirection getLastDir() const;
+    Vec2i checkNewPosition(EDirection dir) const;
 
 private:
-    std::vector<Vec2i> m_bodyPos{};
-    Vec2i m_fantomTail{};
-    EDirection m_snakeDir = EDirection::None;
+    Vec2i m_heroPos{};
+    EDirection m_lastDir = EDirection::None;
 };
 
 }  // namespace DustPacman

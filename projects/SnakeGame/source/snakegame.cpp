@@ -22,8 +22,8 @@ SnakeGame::~SnakeGame() {}
 void SnakeGame::startGame()
 {
     GameSettings gameSettings;
-    m_gameSpeed = gameSettings.c_deltaTime;
-    m_gameSpeedAtStart = gameSettings.c_deltaTime;
+    m_gameSpeed = gameSettings.c_playerSpeed;
+    m_gameSpeedAtStart = gameSettings.c_playerSpeed;
 
     WindowSettings settings{"SnakeGame"};
     const bool windowInitialized = m_snakeRender->InitWindow(settings);

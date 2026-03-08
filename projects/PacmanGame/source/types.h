@@ -14,10 +14,10 @@ enum class EDirection
 struct WindowSettings
 {
     WindowSettings(const char* inTitle = "PacmanGame",  //
-        const int& inWidth = 920,                      //
-        const int& inHeight = 920,                     //
-        const int& inXPos = 200,                       //
-        const int& inYPos = 200                        //
+        const int& inWidth = 920,                       //
+        const int& inHeight = 920,                      //
+        const int& inXPos = 200,                        //
+        const int& inYPos = 200                         //
         )
         : title(inTitle), windowWidth(inWidth), windowHeight(inHeight), xPos(inXPos), yPos(inYPos) {};
 
@@ -32,13 +32,15 @@ struct GameSettings
 {
     const int c_gridWidth{23};
     const int c_gridHeight{23};
-    const float c_cellWidth = 2.0f/c_gridWidth; //NDC
-    const float c_cellHeight = 2.0f/c_gridHeight; //NDC
-    const float c_deltaTime{0.15f};
-    const float c_foodRadius{1.f};
+    const float c_cellWidth = 2.0f / c_gridWidth;    // NDC
+    const float c_cellHeight = 2.0f / c_gridHeight;  // NDC
+    const float c_playerSpeed{0.15f};
+    const float c_enemySpeed{0.2f};
+    const float c_foodRadius{.03f};
+    const float c_pacmanRadius{.07f};
 
     std::string c_level = R"(
-                       
+nnnnnnnnnnnnnnnnnnnnnnn
 ***********************
 *          *          *
 * *** **** * **** *** *
@@ -47,11 +49,11 @@ struct GameSettings
 * *** * ******* * *** *
 *     *    *    *     *
 ***** **** * **** *****
-    * *         * *    
+nnnn* *         * *nnnn
 ***** * ******* * *****
-        *******        
+        *******       n
 ***** * ******* * *****
-    * *         * *    
+nnnn* *         * *nnnn
 ***** * ******* * *****
 *          *          *
 * *** **** * **** *** *
@@ -107,6 +109,7 @@ struct RenderSettings
         {'.', {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0}},  // symbols
         {',', {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0}},
         {'?', {0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0}},
+        {':', {0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0}},
         {'!', {0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0}}};
 
     const int c_fontWidth{5};
@@ -119,6 +122,38 @@ struct RenderSettings
             0.5f, -0.5f,             //
             -0.5f, 0.5f,             //
             0.5f, 0.5f};
+
+    // circle
+    const float c_circleVertices[2 + 9 * 2] =  //
+        {0.0f, 0.0f,                           //
+            0.5f, 0.0f,                        // 0
+            0.3535f, 0.3535f,                  // 45
+            0.0f, 0.5f,                        // 90
+            -0.3535f, 0.3535f,                 // 135
+            -0.5f, 0.0f,                       // 180
+            -0.3535f, -0.3535f,                // 225
+            0.0f, -0.5f,                       // 270
+            0.3535f, -0.3535f,                 // 315
+            0.5f, 0.0f};                       // 360
+
+    const float c_ghostVertices[2 + 16 * 2] =  //
+        {0.0f, 0.0f,                           //
+            -0.5f, -0.3f,                      // left
+            -0.3f, 0.0f,                       //
+            -0.5f, 0.2f,                       // semicircle
+            -0.45f, 0.35f,                     //
+            -0.35f, 0.45f,                     //
+            -0.2f, 0.5f,                       //
+            0.0f, 0.52f,                       //
+            0.2f, 0.5f,                        //
+            0.35f, 0.45f,                      //
+            0.45f, 0.35f,                      //
+            0.5f, 0.2f,                        //
+            0.3f, 0.0f,                        //
+            0.5f, -0.3f,                       // right
+            0.1f, 0.0f,                        //
+            0.0f, -0.4f,                       // middle
+            -0.1f, 0.0f};                      //
 };
 
 struct Vec2
@@ -133,7 +168,7 @@ struct Vec2i
     int x, y;
     Vec2i() : x(0), y(0) {}
     Vec2i(int inX, int inY) : x(inX), y(inY) {}
-    Vec2i operator+(const Vec2i& other) { return Vec2i{x + other.x, y + other.y}; }
+    Vec2i operator+(const Vec2i& other) const { return Vec2i{x + other.x, y + other.y}; }
     bool operator==(const Vec2i& other) const { return x == other.x && y == other.y; }
 };
 

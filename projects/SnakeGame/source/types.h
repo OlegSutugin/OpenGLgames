@@ -34,7 +34,7 @@ struct GameSettings
     const int c_gridHeight{20};
     const float c_cellWidth = 2.f / c_gridWidth;
     const float c_cellHeight = 2.f / c_gridHeight;
-    const float c_deltaTime{0.15f};
+    const float c_playerSpeed{0.15f};
 };
 
 struct RenderSettings
